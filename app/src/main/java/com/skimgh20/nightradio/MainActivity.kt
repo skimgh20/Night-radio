@@ -11,6 +11,7 @@ import android.os.Bundle
 import android.os.Environment
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.view.WindowManager
 import android.widget.EditText
 import android.widget.ScrollView
@@ -275,7 +276,7 @@ class MainActivity : AppCompatActivity() {
     private val ticker = object : Runnable {
         override fun run() {
             if (!playing) return
-            val now = System.currentTimeMillis()
+            val now = SystemClock.elapsedRealtime()
             val delta = now - lastTickMs
             lastTickMs = now
             elapsedMs += delta
@@ -323,7 +324,7 @@ class MainActivity : AppCompatActivity() {
             restartPrompter()
         }
         playing = true
-        lastTickMs = System.currentTimeMillis()
+        lastTickMs = SystemClock.elapsedRealtime()
         playButton.setText(R.string.btn_pause)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         handler.removeCallbacks(ticker)
@@ -346,7 +347,7 @@ class MainActivity : AppCompatActivity() {
     private fun restartPrompter() {
         elapsedMs = 0L
         scrollRemainder = 0f
-        lastTickMs = System.currentTimeMillis()
+        lastTickMs = SystemClock.elapsedRealtime()
         updateTimer()
         prompterScroll.scrollTo(0, 0)
     }
@@ -438,7 +439,7 @@ class MainActivity : AppCompatActivity() {
 
         recorder = rec
         recordingFile = file
-        recordingStartedAt = System.currentTimeMillis()
+        recordingStartedAt = SystemClock.elapsedRealtime()
         recordButton.setText(R.string.btn_record_stop)
         recStatus.text = "● 녹음 중 00:00 · " + file.name
         handler.post(recTicker)
@@ -448,7 +449,7 @@ class MainActivity : AppCompatActivity() {
     private val recTicker = object : Runnable {
         override fun run() {
             if (recorder == null) return
-            val secs = ((System.currentTimeMillis() - recordingStartedAt) / 1000L).toInt()
+            val secs = ((SystemClock.elapsedRealtime() - recordingStartedAt) / 1000L).toInt()
             val name = recordingFile?.name ?: ""
             recStatus.text = String.format(
                 Locale.US,
@@ -476,7 +477,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         val file = recordingFile
-        val secs = ((System.currentTimeMillis() - recordingStartedAt) / 1000L).toInt()
+        val secs = ((SystemClock.elapsedRealtime() - recordingStartedAt) / 1000L).toInt()
         recordingFile = null
         recordButton.setText(R.string.btn_record_start)
         if (file != null && file.exists() && file.length() > 0L) {

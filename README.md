@@ -83,6 +83,12 @@ app/src/main/res/
 ci/build-apk.yml                # APK 빌드 + Release 업로드 워크플로우(.github/workflows로 옮겨 켜기)
 ```
 
+## 테스트
+
+```bash
+gradle testDebugUnitTest    # Robolectric: 화면 생성·타이머·속도/글자 단계·녹음 토글·대본 저장
+```
+
 ## 빌드 방법(로컬)
 
 ```bash
